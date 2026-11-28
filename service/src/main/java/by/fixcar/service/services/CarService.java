@@ -30,7 +30,7 @@ public class CarService {
         return carDAO.findAll();
     }
 
-    public Car create(String brand,String model,int year,int ownerId,String licensePlate){
+    public Car create(String brand,String model,int year,String licensePlate, int ownerId){
         clientService.getById(ownerId);
         checkLicensePlateIsFree(licensePlate,0);
         return carDAO.save(new Car(0,brand,model,year,licensePlate,ownerId));
