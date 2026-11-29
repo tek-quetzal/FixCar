@@ -22,7 +22,7 @@
 
 
     <c:otherwise>
-        <table class="mechanics">
+        <table class="tables">
             <caption>Таблица механиков</caption>
             <tr>
                 <th>№</th>

@@ -1,7 +1,23 @@
-*,*::before,*::after{
+/*
+   FixCar — стили
+   Оглавление:
+   1. Базовые стили
+   2. Верхнее меню
+   3. Основной контейнер
+   4. Главная страница (плитки)
+   5. Таблицы (клиенты, механики, машины, заказы)
+   6. Кнопки
+   7. Формы
+   8. Сообщение об ошибке валидации
+   9. Страница ошибки (404)
+   10. Стили отдельных разделов
+*/
+
+
+/*1. Базовые стили*/
+*, *::before, *::after {
     box-sizing: border-box;
 }
-
 
 body {
     margin: 0;
@@ -10,17 +26,30 @@ body {
     color: #222;
 }
 
-a { color: #1a5fb4; text-decoration: none; }
+a {
+    color: #1a5fb4;
+    text-decoration: none;
+}
 
 
+/*2. Верхнее меню (header.jsp)*/
 .menu {
     background: #1f2933;
     padding: 14px 24px;
 }
-.menu a { color: #fff; margin-right: 20px; }
-.menu__logo { font-weight: bold; font-size: 18px; }
+
+.menu a {
+    color: #fff;
+    margin-right: 20px;
+}
+
+.menu__logo {
+    font-weight: bold;
+    font-size: 18px;
+}
 
 
+/*3. Основной контейнер*/
 .container {
     max-width: 900px;
     margin: 30px auto;
@@ -30,13 +59,15 @@ a { color: #1a5fb4; text-decoration: none; }
 }
 
 
+/*4. Главная страница (home.jsp)*/
 .container__tiles {
-    display:flex;
+    display: flex;
     gap: 16px;
     flex-wrap: wrap;
-    margin-top: 20px; }
+    margin-top: 20px;
+}
 
-.container__tile{
+.container__tile {
     flex: 1;
     min-width: 150px;
     padding: 28px 10px;
@@ -45,79 +76,54 @@ a { color: #1a5fb4; text-decoration: none; }
     border-radius: 8px;
     font-size: 18px;
 }
-.container__tile:hover { background: #d5e2f0; }
 
-
-
-
-
-
-
-
-
-
-
-
-.clients {
-    width: 80%;
-    margin: 30px auto;
-    border-collapse: collapse;
-    font-family: Arial, sans-serif;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+.container__tile:hover {
+    background: #d5e2f0;
 }
 
 
-.clients th,
-.clients td {
+/*5. Таблицы*/
+.tables {
+    width: 80%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tables th,
+.tables td {
     padding: 12px 15px;
     border-bottom: 1px solid #dddddd;
     text-align: left;
 }
 
-
-.clients th {
+.tables th {
     background-color: #009879;
     color: #ffffff;
     font-weight: bold;
 }
 
-
-.clients tr:nth-child(even) {
+.tables tr:nth-child(even) {
     background-color: #f3f3f3;
 }
 
-
-.clients tr:hover {
+.tables tr:hover {
     background-color: #e9f5f2;
 }
 
-.clients caption {
-    font-family: Arial, sans-serif;
+.tables caption {
     margin: 10px auto 5px;
-    text-align:left;
+    text-align: left;
     font-weight: bold;
     font-size: 18px;
 }
 
 
-
-.create__button{
-    display: block;
-    padding: 6px 12px;
-    font-size: 14px;
-    font-family: Arial, sans-serif;
-    text-decoration: none;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    color: #ffffff;
-    background-color: #32327a;
-}
-
-
-
-
-.change__button, .delete__button{
+/* 6. Кнопки*/
+/* общий вид для всех трёх кнопок */
+.create__button,
+.change__button,
+.delete__button {
     display: inline-block;
     padding: 6px 12px;
     font-size: 14px;
@@ -130,24 +136,123 @@ a { color: #1a5fb4; text-decoration: none; }
     background-color: #32327a;
 }
 
+.create__button:hover,
+.change__button:hover {
+    background-color: #25255c;
+}
 
-.validation-error{
-    display:flex;
-    align-items: center;
+
+.delete__button {
+    background-color: #b03a3a;
+}
+
+.delete__button:hover {
+    background-color: #8f2d2d;
+}
+
+
+/* 7. Формы заполнения*/
+.form-page {
+    display: flex;
     justify-content: center;
-    width:300px;
-    height: 150px;
-    background-color: #8f4343;
-    border: 2px solid red;
+    padding: 40px 16px;
+}
 
+.form-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 28px 32px;
+    background: rgb(5 5 66 / 0.4);
+    border-radius: 12px;
+}
+
+.form-card h1 {
+    margin: 0 0 20px;
+    font-size: 22px;
+}
+
+.form-card label {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #444;
+}
+
+.form-card input[type="text"] {
+    width: 100%;
+    max-width: none;
+    padding: 10px 12px;
+    border: 1px solid #c4cbd2;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.form-card input[type="text"]:focus {
+    outline: none;
+    border-color: #32327a;
+    box-shadow: 0 0 0 3px rgba(50, 50, 122, 0.15);
+}
+
+.form__buttons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.submit-btn{
+    margin: 0;
+}
+
+.cancel-btn{
+    color: #666;
+}
+
+.cancel-btn:hover {
+    color: #222;
+    text-decoration: underline;
+}
+
+
+/*8. Ошибка валидации*/
+
+.error-switch{
+    display:none;
+}
+
+.validation-error {
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 500px;
+    margin: 20px 0;
+    padding: 12px 16px;
+    background-color: #fdecea;
+    border: 2px solid #d9534f;
+    border-radius: 6px;
+    color: #8f2d2d;
+}
+
+.error-banner__title {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+
+.error-banner__text {
+    margin: 0;
+}
+.error-banner__btn{
 
 }
 
 
+.validation-error:has(:checked){
+    display:none;
+}
 
 
-
-
+/*9. Страница ошибки error-404.jsp*/
 .error-box {
     max-width: 450px;
     margin: 60px auto;
@@ -179,7 +284,6 @@ a { color: #1a5fb4; text-decoration: none; }
     padding: 10px 20px;
     background-color: #337ab7;
     color: #fff;
-    text-decoration: none;
     border-radius: 5px;
 }
 
@@ -188,27 +292,4 @@ a { color: #1a5fb4; text-decoration: none; }
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* 10. Стили отдельных разделов*/
