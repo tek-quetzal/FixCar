@@ -42,6 +42,7 @@
     </c:if>
 
     <input type="hidden" name="action" value="${formAction}">
+    <input type="hidden" name="filterOwnerId" value="${param.filterOwnerId}">
 
     <label for="brand">Брэнд</label>
     <input type="text" id="brand" name="brand" value="<c:out value="${empty brand ? car.brand : brand}"/>">
@@ -57,7 +58,7 @@
 
     <c:set var="currentOwnerId" value="${not empty param.ownerId ? param.ownerId : car.ownerId}"/>
     <select class="ownerId-select" name="ownerId">
-        <option value="">---Выберите владельца---</option>
+        <option value="">Выберите владельца</option>
         <c:forEach var="client" items="${clients}">
             <option value="${client.id}" ${client.id == currentOwnerId ? "selected" : ""}>
                 <c:out value="${client.name}"/>
@@ -70,11 +71,9 @@
     <button type="submit">${buttonText}</button>
 
 
-    <c:set var="backOwnerId" value="${not empty param.ownerId ? param.ownerId : car.ownerId}" />
-
     <c:choose>
-        <c:when test="${not empty backOwnerId}">
-            <a href="${contextPath}/cars?ownerId=${backOwnerId}">Отмена</a>
+        <c:when test="${not empty param.filterOwnerId}">
+            <a href="${contextPath}/cars?filterOwnerId=${param.filterOwnerId}">Отмена</a>
         </c:when>
         <c:otherwise>
             <a href="${contextPath}/cars">Отмена</a>

@@ -44,36 +44,36 @@
                     <td><c:out value ="${car.licensePlate}" /></td>
                     <td><c:out value ="${car.ownerId}" /></td>
                     <td>
-                        <a class="change__button" href="${contextPath}/cars?id=${car.id}&action=change">Изменить</a>
+                        <a class="change__button" href="${contextPath}/cars?id=${car.id}&action=change&filterOwnerId=${param.filterOwnerId}">Изменить</a>
                     </td>
                     <td>
                         <form class="delete" action="${contextPath}/cars" method="post"
                               onsubmit="return confirm('Точно удалить машину?');">
                             <input type="hidden" name="id" value="${car.id}">
                             <input type="hidden" name="action" value="delete">
-                            <input type="hidden" name="ownerId" value="${param.ownerId}">
+                            <input type="hidden" name="filterOwnerId" value="${param.filterOwnerId}">
                             <button class="delete__button" type="submit">Удалить</button>
                         </form>
                     </td>
                 </tr>
             </c:forEach>
         </table>
-        <a class="create__button" href="${contextPath}/cars?action=create">Добавить машину</a>
+        <a class="create__button" href="${contextPath}/cars?action=create&filterOwnerId=${param.filterOwnerId}">Добавить машину</a>
     </c:otherwise>
 </c:choose>
 
     <form action="${contextPath}/cars" method="get" class="filter-form">
-        <select name="ownerId" class="filter-form__select">
-            <option value="">---Выберите владельца для фильтра---</option>
+        <select name="filterOwnerId" class="filter-form__select">
+            <option value="">Выберите владельца для фильтра</option>
             <c:forEach var="client" items="${clients}">
-                <option value="${client.id}" ${client.id == param.ownerId ? 'selected' : ''}>
+                <option value="${client.id}" ${client.id == param.filterOwnerId ? 'selected' : ''}>
                     <c:out value="${client.name}"/>
                     (<c:out value="${client.phone}"/>)
                 </option>
             </c:forEach>
         </select>
         <button type="submit" class="filter-form__btn">Найти</button>
-        <c:if test="${not empty param.ownerId}">
+        <c:if test="${not empty param.filterOwnerId}">
             <a href="${contextPath}/cars" class="filter-form__reset">Сбросить фильтр</a>
         </c:if>
     </form>

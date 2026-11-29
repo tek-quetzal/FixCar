@@ -14,8 +14,8 @@ import java.io.IOException;
 @WebServlet("/cars")
 public class CarServlet extends HttpServlet {
 
-    CarService carService = new CarService();
-    ClientService clientService = new ClientService();
+    private final CarService carService = new CarService();
+    private final ClientService clientService = new ClientService();
 
 
     private int parseIntOrThrow(String value,String errorMessage){
@@ -28,9 +28,9 @@ public class CarServlet extends HttpServlet {
 
 
     private void showCars(HttpServletRequest req,HttpServletResponse resp) throws ServletException, IOException {
-        String ownerId = req.getParameter("ownerId");
-        if(ownerId!=null && !ownerId.isBlank()){
-            req.setAttribute("cars", carService.getByOwnerId(Integer.parseInt(ownerId)));
+        String filterOwnerId = req.getParameter("filterOwnerId");
+        if(filterOwnerId!=null && !filterOwnerId.isBlank()){
+            req.setAttribute("cars", carService.getByOwnerId(Integer.parseInt(filterOwnerId)));
         }
         else{
             req.setAttribute("cars", carService.getAll());
@@ -42,6 +42,16 @@ public class CarServlet extends HttpServlet {
     private void showForm(HttpServletRequest req,HttpServletResponse resp) throws ServletException, IOException {
         req.setAttribute("clients", clientService.getAll());
         req.getRequestDispatcher("/WEB-INF/jsp/car-form.jsp").forward(req,resp);
+    }
+
+    private void filterPathRedirect(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String filterOwnerId = req.getParameter("filterOwnerId");
+        String path = req.getContextPath() + "/cars";
+        if (filterOwnerId != null && !filterOwnerId.isBlank()) {
+            path += "?filterOwnerId=";
+            path += parseIntOrThrow(filterOwnerId,"Передан некорректный ID владельца для фильтра");
+        }
+        resp.sendRedirect(path);
     }
 
 
@@ -89,14 +99,7 @@ public class CarServlet extends HttpServlet {
             }
             else { resp.sendError(400, "Неизвестное действие"); return; }
 
-            String filter = req.getParameter("ownerId");
-            String path = req.getContextPath() + "/cars";
-            if(filter != null && !filter.isBlank()){
-                path+="?ownerId=";
-                path+=filter;
-            }
-
-            resp.sendRedirect(path);
+            filterPathRedirect(req,resp);
 
         }
 
