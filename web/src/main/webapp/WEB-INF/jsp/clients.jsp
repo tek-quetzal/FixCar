@@ -22,12 +22,13 @@
 
 
         <c:when test="${not empty clients}">
-            <table class="clients">
+            <table class="tables">
                 <caption>Таблица клиентов</caption>
                     <tr>
                         <th>№</th>
                         <th>Имя</th>
                         <th>Номер телефона</th>
+                        <th></th>
                         <th></th>
                         <th></th>
 
@@ -37,6 +38,10 @@
                         <td>${status.count}</td>
                         <td><c:out value ="${client.name}" /></td>
                         <td><c:out value ="${client.phone}" /></td>
+                        <td>
+                            <a href="${contextPath}/cars?ownerId=${client.id}" class=change__button" >Автомобили клиента</a>
+                        </td>
+
                         <td>
                             <a class="change__button" href="${contextPath}/clients?id=${client.id}&action=change">Изменить</a>
                         </td>
