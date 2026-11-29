@@ -9,17 +9,30 @@
     <link rel="stylesheet" href="${contextPath}/css/style.css">
 </head>
 
-<c:set var="uri" value="${pageContext.request.requestURI}" />
 <c:set var="lastSegment" value="${uri.substring(uri.lastIndexOf('/')+1)}"/>
+
+<c:set var="errorCode" value="${pageContext.response.status}"/>
 
 
 <body>
     <%@ include file="/WEB-INF/jsp/header.jsp" %>
     <div class="error-box">
-        <h1 class="error-box__code">404</h1>
-        <h2 class="error-box__title">Страница не найдена</h2>
+        <h1 class="error-box__code">${errorCode}</h1>
+        <h2 class="error-box__title">
+            <c:choose>
+                <c:when test="${errorCode==404}">
+                    Страница не найдена
+                </c:when>
+                <c:when test="${errorCode==400}">
+                    Некорректный ввод данных
+                </c:when>
+                <c:otherwise>
+                    Неизвестная ошибка (${errorCode})
+                </c:otherwise>
+            </c:choose>
+        </h2>
         <p class="error-box__text">
-            ${errorMessage}
+            <c:out value="${error}"/>
         </p>
         <c:choose>
             <c:when test="${lastSegment == 'mechanics' || lastSegment == 'clients' || lastSegment == 'cars' || lastSegment == 'orders'}">
