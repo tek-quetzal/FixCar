@@ -18,6 +18,16 @@ public class OrderService {
     private final CarService carService = new CarService();
 
 
+
+
+
+    public List<Order> filter(Status status, Integer mechanicId, Integer carId){
+        return orderDAO.findAll().stream().
+                filter(o -> status == null || o.getStatus() == status).
+                filter(o -> mechanicId == null || o.getMechanic().getId() == mechanicId).
+                filter(o -> carId == null || o.getCar().getId() == carId).toList();
+    }
+
     public List<Order> getByStatus(Status status){
         return orderDAO.findByStatus(status);
     }
