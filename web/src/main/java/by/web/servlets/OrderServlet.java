@@ -31,22 +31,39 @@ public class OrderServlet extends HttpServlet {
         }
     }
 
-    private Status parseStatusOrThrow(String value,String errorMessage){
+    private Status parseStatusOrThrow(String value){
         try {
             return Status.valueOf(value);
-        } catch (NumberFormatException|NullPointerException e) {
-            throw new ValidationException(errorMessage);
+        } catch (IllegalArgumentException|NullPointerException e) {
+            throw new ValidationException("Вам нужно выбрать статус");
         }
     }
 
 
-    private BigDecimal parseCostOrThrow(String value, String errorMessage){
+    private BigDecimal parseCostOrThrow(String value){
         try {
             String normalCost = value.trim().replace(",",".");
             return new BigDecimal(normalCost);
         } catch (NumberFormatException|NullPointerException e) {
-            throw new ValidationException(errorMessage);
+            throw new ValidationException("Стоимость должна быть указана числом");
         }
+    }
+
+
+
+    private void redirectPath(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String path = req.getContextPath();
+        path+="/orders?";
+        String fCarId = req.getParameter("fCarId");
+        String fMechanicId= req.getParameter("fMechanicId");
+        String fStatus = req.getParameter("fStatus");
+
+        if (fCarId != null && !fCarId.isBlank()){path+="&fCarId=" + fCarId;}
+        if (fMechanicId != null && !fMechanicId.isBlank()){path+="&fMechanicId=" + fMechanicId;}
+        if (fStatus != null && !fStatus.isBlank()){path+="&fStatus=" + fStatus;}
+
+        resp.sendRedirect(path);
+
     }
 
 
@@ -58,13 +75,13 @@ public class OrderServlet extends HttpServlet {
         req.setAttribute("mechanics", mechanicService.getAll());
         req.setAttribute("statuses", Status.values());
 
-        String carIdParam = req.getParameter("carId");
-        String mechanicIdParam = req.getParameter("mechanicId");
-        String statusParam = req.getParameter("status");
+        String filterCarId = req.getParameter("fCarId");
+        String filterMechanicIdParam = req.getParameter("fMechanicId");
+        String filterStatusParam = req.getParameter("fStatus");
 
-        Status status = (statusParam == null || statusParam.isBlank()) ? null : Status.valueOf(statusParam);
-        Integer mechanicId = (mechanicIdParam == null || mechanicIdParam.isBlank()) ? null : Integer.parseInt(mechanicIdParam);
-        Integer carId =  (carIdParam == null || carIdParam.isBlank()) ? null : Integer.parseInt(carIdParam);
+        Status status = (filterStatusParam == null || filterStatusParam.isBlank()) ? null : Status.valueOf(filterStatusParam);
+        Integer mechanicId = (filterMechanicIdParam == null || filterMechanicIdParam.isBlank()) ? null : Integer.parseInt(filterMechanicIdParam);
+        Integer carId =  (filterCarId == null || filterCarId.isBlank()) ? null : Integer.parseInt(filterCarId);
         req.setAttribute("orders",orderService.filter(status, mechanicId,carId));
 
         req.getRequestDispatcher("/WEB-INF/jsp/orders.jsp").forward(req,resp);
@@ -105,14 +122,14 @@ public class OrderServlet extends HttpServlet {
             if ("change".equals(action)) {
                 int id = parseIntOrThrow(req.getParameter("id"),"Некорректный ID заказа");
                 int mechanicId = parseIntOrThrow(req.getParameter("mechanicId"),"Вам нужно выбрать механика");
-                Status status = parseStatusOrThrow(req.getParameter("status"),"Вам нужно выбрать статус");
-                BigDecimal cost = parseCostOrThrow(req.getParameter("cost"),"Стоимость должна быть указана числом");
+                Status status = parseStatusOrThrow(req.getParameter("status"));
+                BigDecimal cost = parseCostOrThrow(req.getParameter("cost"));
                 orderService.update(id,description,cost,status,mechanicId);
             }
             else if ("create".equals(action)) {
                 int carId = parseIntOrThrow(req.getParameter("carId"),"Вам нужно выбрать автомобиль");
                 int mechanicId = parseIntOrThrow(req.getParameter("mechanicId"),"Вам нужно выбрать механика");
-                BigDecimal cost = parseCostOrThrow(req.getParameter("cost"),"Стоимость должна быть указана числом");
+                BigDecimal cost = parseCostOrThrow(req.getParameter("cost"));
                 orderService.create(description,cost,carId,mechanicId);
 
             } else if ("delete".equals(action)) {
@@ -121,25 +138,19 @@ public class OrderServlet extends HttpServlet {
             }
             else { resp.sendError(400, "Неизвестное действие"); return; }
 
-
-            String filter = req.getParameter("ownerId");
-            String path = req.getContextPath() + "/cars";
-            if(filter != null && !filter.isBlank()){
-                path+="?ownerId=";
-                path+=filter;
-            }
-
-            resp.sendRedirect(path);
+            redirectPath(req,resp);
 
         }
 
         catch(ValidationException | DuplicateEntityException e){
             if ("delete".equals(action)) {
                 req.setAttribute("error", e.getMessage());
+                showOrders(req,resp);
 
             }
             else{
                 req.setAttribute("error", e.getMessage());
+                showForm(req,resp);
 
             }
         }

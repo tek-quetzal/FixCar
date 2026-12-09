@@ -13,9 +13,8 @@
 
 <%@ include file="/WEB-INF/jsp/validation-error.jsp" %>
 
-
 <c:choose>
-    <c:when test="${empty cars}">
+    <c:when test="${empty orders}">
         <p>Заказов не найдено</p>
         <a class="create__button" href="${contextPath}/orders?action=create">Добавить заказ</a>
     </c:when>
@@ -48,55 +47,69 @@
                     </td>
                     <td><c:out value ="${order.mechanic.name}" /></td>
                     <td>
-                        <a class="change__button" href="${contextPath}/orders?id=${order.id}&action=change">Изменить</a>
+                        <c:url value="/orders" var="backUrl">
+                            <c:param name="action" value="change"/>
+                            <c:param name="id" value="${order.id}"/>
+                            <%@include file="/WEB-INF/jsp/order-table-filter.jsp"%>
+                        </c:url>
+                        <c:if test="${order.status.name() == 'IN_PROGRESS'}">
+                            <a class="change__button" href="${backUrl}">Изменить</a>
+                        </c:if>
                     </td>
                     <td>
                         <form class="delete" action="${contextPath}/orders" method="post"
                               onsubmit="return confirm('Точно удалить заказ?');">
                             <input type="hidden" name="action" value="delete">
                             <input type="hidden" name="id" value="${order.id}">
-                            <input type="hidden" name="carId" value="${param.carId}">
-                            <input type="hidden" name="status" value="${param.status}">
-                            <input type="hidden" name="mechanicId" value="${param.mechanicId}">
+                            <input type="hidden" name="fCarId" value="${param.fCarId}">
+                            <input type="hidden" name="fStatus" value="${param.fStatus}">
+                            <input type="hidden" name="fMechanicId" value="${param.fMechanicId}">
                             <button class="delete__button" type="submit">Удалить</button>
                         </form>
                     </td>
                 </tr>
             </c:forEach>
         </table>
-        <a class="create__button" href="${contextPath}/orders?action=create">Добавить заказ</a>
+        <c:url value="/orders" var="createUrl">
+            <c:param name="action" value="create"/>
+            <%@include file="/WEB-INF/jsp/order-table-filter.jsp"%>
+        </c:url>
+        <a class="create__button" href="${createUrl}">Добавить заказ</a>
     </c:otherwise>
 </c:choose>
 
+
+
+
 <form action="${contextPath}/orders" method="get" class="filter-form">
-    <select name="carId" class="filter-form__select">
+    <select name="fCarId" class="filter-form__select">
         <option value="">Выберите автомобиль для фильтра</option>
         <c:forEach var="car" items="${cars}">
-            <option value="${car.id}" ${car.id == param.carId ? 'selected' : ''}>
+            <option value="${car.id}" ${car.id == param.fCarId ? 'selected' : ''}>
                 <c:out value="${car.brand}"/>
                 <c:out value="${car.model}"/>
                 <c:out value="${car.licensePlate}"/>
             </option>
         </c:forEach>
     </select>
-    <select name="mechanicId" class="filter-form__select">
+    <select name="fMechanicId" class="filter-form__select">
         <option value="">Выберите механика для фильтра</option>
         <c:forEach var="mechanic" items="${mechanics}">
-            <option value="${mechanic.id}" ${mechanic.id == param.mechanicId ? 'selected' : ''}>
+            <option value="${mechanic.id}" ${mechanic.id == param.fMechanicId ? 'selected' : ''}>
                 <c:out value="${mechanic.name}"/>
             </option>
         </c:forEach>
     </select>
-    <select name="status" class="filter-form__select">
+    <select name="fStatus" class="filter-form__select">
         <option value="">Выберите статус для фильтра</option>
         <c:forEach var="status" items="${statuses}">
-            <option value="${status}" ${status == param.status ? 'selected' : ''}>
+            <option value="${status}" ${status == param.fStatus ? 'selected' : ''}>
                 <c:out value="${status.getRuStatus()}"/>
             </option>
         </c:forEach>
     </select>
     <button type="submit" class="filter-form__btn">Найти</button>
-    <c:if test="${not empty param.carId || not empty param.mechanicId || not empty param.status}">
+    <c:if test="${not empty param.fCarId || not empty param.fMechanicId || not empty param.fStatus}">
         <a href="${contextPath}/orders" class="filter-form__reset">Сбросить фильтр</a>
     </c:if>
 </form>
