@@ -9,9 +9,17 @@
     <link rel="stylesheet" href="${contextPath}/css/style.css">
 </head>
 <body>
+
+
+<c:url value="/orders" var="backMainUrl">
+    <%@include file="/WEB-INF/jsp/order-table-filter.jsp"%>
+</c:url>
+
+
 <%@ include file="/WEB-INF/jsp/header.jsp" %>
 
-<c:set var="currentId" value="${not empty order.id ? order.id : param.orderId}" />
+<c:set var="currentId" value="${not empty order.id ? order.id : param.id}" />
+
 
 <c:choose>
     <c:when test="${not empty currentId}">
@@ -31,38 +39,49 @@
 
 
 <h1>${pageTitle}</h1>
-<form action="${contextPath}/cars" method="post">
-    <c:set var="description" value="${param.description}"/>
-    <c:set var="cost" value="${param.cost}"/>
-    <c:set var="licensePlate" value="${param.licensePlate}"/>
-
-    <c:set var="carId" value="${param.carId}"/>
-    <c:set var="mechanicId" value="${param.mechanicId}"/>
-    <c:set var="status" value="${param.status}"/>
+<form action="${contextPath}/orders" method="post">
 
     <c:if test="${not empty currentId}">
         <input type="hidden" name="id" value="${currentId}">
     </c:if>
 
     <input type="hidden" name="action" value="${formAction}">
+    <input type="hidden" name="fCarId" value="${param.fCarId}">
+    <input type="hidden" name="fMechanicId" value="${param.fMechanicId}">
+    <input type="hidden" name="fStatus" value="${param.fStatus}">
 
     <label for="description">Описание</label>
-    <input type="text" id="description" name="description" value="<c:out value="${empty description ? order.description : description}"/>">
+    <input type="text" id="description" name="description" value="<c:out value="${empty param.description ? order.description : param.description}"/>">
 
     <label for="cost">Стоимость</label>
-    <input type="text" id="cost" name="cost" value = "<c:out value="${empty cost ? order.cost : cost}"/>">
+    <input type="text" id="cost" name="cost" value = "<c:out value="${empty param.cost ? order.cost : param.cost}"/>">
 
     <c:set var="currentCarId" value="${not empty param.carId ? param.carId : order.car.id}"/>
-    <select class="carId-select" name="carId">
-        <option value="">Выберите автомобиль</option>
-        <c:forEach var="car" items="${cars}">
-            <option value="${car.id}" ${car.id == currentCarId ? 'selected' : ''}>
-                <c:out value="${car.brand}"/>
-                <c:out value="${car.model}"/>
-                (<c:out value="${car.licensePlate}"/>)
-            </option>
-        </c:forEach>
-    </select>
+
+    <c:choose>
+        <c:when test="${empty currentId}">
+            <select class="carId-select" name="carId">
+                <option value="">Выберите автомобиль</option>
+                <c:forEach var="car" items="${cars}">
+                    <option value="${car.id}" ${car.id == currentCarId ? 'selected' : ''}>
+                        <c:out value="${car.brand}"/>
+                        <c:out value="${car.model}"/>
+                        (<c:out value="${car.licensePlate}"/>)
+                    </option>
+                </c:forEach>
+            </select>
+        </c:when>
+        <c:otherwise>
+            <c:forEach var="car" items="${cars}">
+                <c:if test="${currentCarId == car.id}">
+                    <label for="car">Автомобиль</label>
+                    <input type="text" id="car" value="<c:out value='${car.brand}'/> <c:out value='${car.model}'/> (<c:out value='${car.licensePlate}'/>)" readonly>
+                    <input type="hidden" name="carId" value="${currentCarId}">
+                </c:if>
+            </c:forEach>
+        </c:otherwise>
+    </c:choose>
+
 
     <c:set var="currentMechanicId" value="${not empty param.mechanicId ? param.mechanicId : order.mechanic.id}"/>
     <select class="mechanicId-select" name="mechanicId">
@@ -87,16 +106,9 @@
     <button type="submit">${buttonText}</button>
 
 
-    <c:set var="backCarId" value="${not empty param.ownerId ? param.ownerId : car.ownerId}" />
 
-    <c:choose>
-        <c:when test="${not empty backOwnerId}">
-            <a href="${contextPath}/cars?ownerId=${backOwnerId}">Отмена</a>
-        </c:when>
-        <c:otherwise>
-            <a href="${contextPath}/orders">Отмена</a>
-        </c:otherwise>
-    </c:choose>
+    <a href="${backMainUrl}">Отмена</a>
+
 
 </form>
 
