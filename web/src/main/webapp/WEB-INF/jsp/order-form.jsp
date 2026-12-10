@@ -5,7 +5,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Форма заполнения заказа</title>
+    <title>Форма заказа</title>
     <link rel="stylesheet" href="${contextPath}/css/style.css">
 </head>
 <body>
@@ -28,89 +28,100 @@
         <c:set var="buttonText" value="Изменить" />
     </c:when>
     <c:otherwise>
-        <c:set var="pageTitle" value="Создание заказа" />
+        <c:set var="pageTitle" value="Добавление заказа" />
         <c:set var="formAction" value="create" />
-        <c:set var="buttonText" value="Создать" />
+        <c:set var="buttonText" value="Добавить" />
     </c:otherwise>
 </c:choose>
 
 
-<%@ include file="/WEB-INF/jsp/validation-error.jsp"%>
+    <div class="page-center">
+        <%@ include file="/WEB-INF/jsp/validation-error.jsp"%>
+        <div class="form-card">
+            <h1 class="form-card__title">${pageTitle}</h1>
+            <form class="form-card__body" action="${contextPath}/orders" method="post">
 
-
-<h1>${pageTitle}</h1>
-<form action="${contextPath}/orders" method="post">
-
-    <c:if test="${not empty currentId}">
-        <input type="hidden" name="id" value="${currentId}">
-    </c:if>
-
-    <input type="hidden" name="action" value="${formAction}">
-    <input type="hidden" name="fCarId" value="${param.fCarId}">
-    <input type="hidden" name="fMechanicId" value="${param.fMechanicId}">
-    <input type="hidden" name="fStatus" value="${param.fStatus}">
-
-    <label for="description">Описание</label>
-    <input type="text" id="description" name="description" value="<c:out value="${empty param.description ? order.description : param.description}"/>">
-
-    <label for="cost">Стоимость</label>
-    <input type="text" id="cost" name="cost" value = "<c:out value="${empty param.cost ? order.cost : param.cost}"/>">
-
-    <c:set var="currentCarId" value="${not empty param.carId ? param.carId : order.car.id}"/>
-
-    <c:choose>
-        <c:when test="${empty currentId}">
-            <select class="carId-select" name="carId">
-                <option value="">Выберите автомобиль</option>
-                <c:forEach var="car" items="${cars}">
-                    <option value="${car.id}" ${car.id == currentCarId ? 'selected' : ''}>
-                        <c:out value="${car.brand}"/>
-                        <c:out value="${car.model}"/>
-                        (<c:out value="${car.licensePlate}"/>)
-                    </option>
-                </c:forEach>
-            </select>
-        </c:when>
-        <c:otherwise>
-            <c:forEach var="car" items="${cars}">
-                <c:if test="${currentCarId == car.id}">
-                    <label for="car">Автомобиль</label>
-                    <input type="text" id="car" value="<c:out value='${car.brand}'/> <c:out value='${car.model}'/> (<c:out value='${car.licensePlate}'/>)" readonly>
-                    <input type="hidden" name="carId" value="${currentCarId}">
+                <c:if test="${not empty currentId}">
+                    <input type="hidden" name="id" value="${currentId}">
                 </c:if>
-            </c:forEach>
-        </c:otherwise>
-    </c:choose>
 
+                <input type="hidden" name="action" value="${formAction}">
+                <input type="hidden" name="fCarId" value="${param.fCarId}">
+                <input type="hidden" name="fMechanicId" value="${param.fMechanicId}">
+                <input type="hidden" name="fStatus" value="${param.fStatus}">
 
-    <c:set var="currentMechanicId" value="${not empty param.mechanicId ? param.mechanicId : order.mechanic.id}"/>
-    <select class="mechanicId-select" name="mechanicId">
-        <option value="">Выберите механика</option>
-        <c:forEach var="mechanic" items="${mechanics}">
-            <option value="${mechanic.id}" ${mechanic.id == currentMechanicId ? 'selected' : ''}>
-                <c:out value="${mechanic.name}"/>
-            </option>
-        </c:forEach>
-    </select>
+                <div class="form-group">
+                    <label class="form-label" for="description">Описание</label>
+                    <textarea class="form-control form-control--textarea" id="description" name="description"><c:out value="${empty param.description ? order.description : param.description}"/></textarea>
+                </div>
 
-    <c:set var="currentStatus" value="${not empty param.status ? param.status : order.status}"/>
-    <select class="mechanicId-select" name="status">
-        <option value="">Выберите статус</option>
-        <c:forEach var="status" items="${statuses}">
-            <option value="${status.name()}" ${status.name() == currentStatus ? 'selected' : ''}>
-                <c:out value="${status.getRuStatus()}"/>
-            </option>
-        </c:forEach>
-    </select>
+                <div class="form-group">
+                    <label class="form-label" for="cost">Стоимость</label>
+                    <input class="form-control" type="text" id="cost" name="cost" value="<c:out value="${empty param.cost ? order.cost : param.cost}"/>">
+                </div>
 
-    <button type="submit">${buttonText}</button>
+                <c:set var="currentCarId" value="${not empty param.carId ? param.carId : order.car.id}"/>
 
+                <div class="form-group">
+                    <c:choose>
+                        <c:when test="${empty currentId}">
+                            <label class="form-label" for="car">Автомобиль</label>
+                            <select class="carId-select" name="carId" id="car">
+                                <option value="">Выберите автомобиль</option>
+                                <c:forEach var="car" items="${cars}">
+                                    <option value="${car.id}" ${car.id == currentCarId ? 'selected' : ''}>
+                                        <c:out value="${car.brand}"/>
+                                        <c:out value="${car.model}"/>
+                                        (<c:out value="${car.licensePlate}"/>)
+                                    </option>
+                                </c:forEach>
+                            </select>
+                        </c:when>
+                        <c:otherwise>
+                            <c:forEach var="car" items="${cars}">
+                                <c:if test="${currentCarId == car.id}">
+                                    <label class="form-label" for="car">Автомобиль</label>
+                                    <input class="form-control" type="text" id="car" value="<c:out value='${car.brand}'/> <c:out value='${car.model}'/> (<c:out value='${car.licensePlate}'/>)" readonly>
+                                    <input type="hidden" name="carId" value="${currentCarId}">
+                                </c:if>
+                            </c:forEach>
+                        </c:otherwise>
+                    </c:choose>
+                </div>
 
+                <div class="form-group">
+                    <c:set var="currentMechanicId" value="${not empty param.mechanicId ? param.mechanicId : order.mechanic.id}"/>
+                    <label class="form-label" for="mechanic">Механик</label>
+                    <select class="mechanicId-select" name="mechanicId" id="mechanic">
+                        <option value="">Выберите механика</option>
+                        <c:forEach var="mechanic" items="${mechanics}">
+                            <option value="${mechanic.id}" ${mechanic.id == currentMechanicId ? 'selected' : ''}>
+                                <c:out value="${mechanic.name}"/>
+                            </option>
+                        </c:forEach>
+                    </select>
+                </div>
 
-    <a href="${backMainUrl}">Отмена</a>
+                <div class="form-group">
+                    <c:set var="currentStatus" value="${not empty param.status ? param.status : order.status.name()}"/>
+                    <label class="form-label" for="status">Статус</label>
+                    <select class="status-select" name="status" id="status">
+                        <option value="">Выберите статус</option>
+                        <c:forEach var="status" items="${statuses}">
+                            <option value="${status.name()}" ${status.name() == currentStatus ? 'selected' : ''}>
+                                <c:out value="${status.getRuStatus()}"/>
+                            </option>
+                        </c:forEach>
+                    </select>
+                </div>
 
-
-</form>
+                <div class="form-actions">
+                    <button class="form-actions__submit" type="submit">${buttonText}</button>
+                    <a class="form-actions__decline" href="${backMainUrl}">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
 
 </body>
 

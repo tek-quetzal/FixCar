@@ -82,139 +82,6 @@ a {
 }
 
 
-/*5. Таблицы*/
-.tables {
-    width: 80%;
-    margin: 30px auto;
-    border-collapse: collapse;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.tables th,
-.tables td {
-    padding: 12px 15px;
-    border-bottom: 1px solid #dddddd;
-    text-align: left;
-}
-
-.tables th {
-    background-color: #009879;
-    color: #ffffff;
-    font-weight: bold;
-}
-
-.tables tr:nth-child(even) {
-    background-color: #f3f3f3;
-}
-
-.tables tr:hover {
-    background-color: #e9f5f2;
-}
-
-.tables caption {
-    margin: 10px auto 5px;
-    text-align: left;
-    font-weight: bold;
-    font-size: 18px;
-}
-
-
-/* 6. Кнопки*/
-/* общий вид для всех трёх кнопок */
-.create__button,
-.change__button,
-.delete__button {
-    display: inline-block;
-    padding: 6px 12px;
-    font-size: 14px;
-    font-family: Arial, sans-serif;
-    text-decoration: none;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    color: #ffffff;
-    background-color: #32327a;
-}
-
-.create__button:hover,
-.change__button:hover {
-    background-color: #25255c;
-}
-
-
-.delete__button {
-    background-color: #b03a3a;
-}
-
-.delete__button:hover {
-    background-color: #8f2d2d;
-}
-
-
-/* 7. Формы заполнения*/
-.form-page {
-    display: flex;
-    justify-content: center;
-    padding: 40px 16px;
-}
-
-.form-card {
-    width: 100%;
-    max-width: 440px;
-    padding: 28px 32px;
-    background: rgb(5 5 66 / 0.4);
-    border-radius: 12px;
-}
-
-.form-card h1 {
-    margin: 0 0 20px;
-    font-size: 22px;
-}
-
-.form-card label {
-    display: block;
-    margin: 14px 0 6px;
-    font-size: 14px;
-    font-weight: bold;
-    color: #444;
-}
-
-.form-card input[type="text"] {
-    width: 100%;
-    max-width: none;
-    padding: 10px 12px;
-    border: 1px solid #c4cbd2;
-    border-radius: 6px;
-    font-size: 15px;
-}
-
-.form-card input[type="text"]:focus {
-    outline: none;
-    border-color: #32327a;
-    box-shadow: 0 0 0 3px rgba(50, 50, 122, 0.15);
-}
-
-.form__buttons {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-top: 24px;
-}
-
-.submit-btn{
-    margin: 0;
-}
-
-.cancel-btn{
-    color: #666;
-}
-
-.cancel-btn:hover {
-    color: #222;
-    text-decoration: underline;
-}
-
-
 /*8. Ошибка валидации*/
 
 .error-switch{
@@ -293,3 +160,340 @@ a {
 
 
 /* 10. Стили отдельных разделов*/
+
+
+
+
+
+
+
+
+
+
+
+/* Центрируем карточку на экране через flex */
+.page-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* по горизонтали */
+    align-items: center;     /* по вертикали */
+    min-height: 80vh;        /* высота области, чтобы форма была по центру страницы */
+    padding: 20px;
+}
+
+/* Сама карточка формы */
+.form-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 420px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font-family: sans-serif;
+}
+
+.form-card__title {
+    margin: 0 0 20px 0;
+    font-size: 20px;
+    text-align: center;
+    color: #222222;
+}
+
+.form-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* ровные отступы между всеми полями */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 14px;
+    color: #444444;
+}
+
+/* Все поля и селекты */
+.form-control,
+.carId-select,
+.mechanicId-select,
+.status-select {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+.form-control:focus,
+.carId-select:focus,
+.mechanicId-select:focus,
+.status-select:focus {
+    outline: none;
+    border-color: #222222;
+}
+
+.form-control--textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.form-control[readonly] {
+    background: #f2f2f2;
+    color: #777777;
+}
+
+/* Кнопки внизу */
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.form-actions__submit,
+.form-actions__decline {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    font-size: 14px;
+    text-decoration: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.form-actions__submit {
+    background: #222222;
+    color: #ffffff;
+    border: none;
+}
+
+.form-actions__submit:hover {
+    background: #444444;
+}
+
+.form-actions__decline {
+    background: #eeeeee;
+    color: #222222;
+}
+
+.form-actions__decline:hover {
+    background: #dddddd;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Контейнер со скроллом по оси Y */
+.table-wrapper {
+    max-height: 500px; /* высота, после которой появится ползунок */
+    overflow-y: auto;
+    margin: 20px auto;
+    max-width: 90%;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    background: #ffffff;
+    font-family: sans-serif;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.table caption {
+    padding: 15px;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: left;
+    color: #222222;
+}
+
+/* Фиксированная шапка таблицы при прокрутке */
+.table th {
+    position: sticky;
+    top: 0;
+    background: #f5f5f5;
+    padding: 12px 15px;
+    border-bottom: 1px solid #dddddd;
+    border-right: 1px solid #dddddd;
+    color: #444444;
+    font-weight: 600;
+}
+
+.table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eeeeee;
+    border-right: 1px solid #eeeeee;
+    color: #222222;
+    vertical-align: top; /* текст прижат к верху, если описание высокое */
+}
+
+.th:last-child, td:last-child{
+    border-right: none;
+}
+
+/* Ячейка с описанием (2-й столбец): расширяется по высоте и сохраняет переносы из textarea */
+.order-description--td {
+    min-width: 200px;
+    max-width: 350px;
+    white-space: pre-wrap;   /* сохраняет переносы строк (Enter) из textarea */
+    overflow-wrap: break-word; /* переносит слишком длинные слова без пробелов */
+    line-height: 1.4;
+}
+
+/* Кнопки в таблице в едином стиле с формой */
+.change__button,
+.delete__button,
+.create__button {
+    display: inline-block;
+    padding: 6px 12px;
+    font-size: 13px;
+    text-decoration: none;
+    border-radius: 4px;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+
+.change__button {
+    background: #eeeeee;
+    color: #222222;
+}
+
+.change__button:hover {
+    background: #dddddd;
+}
+
+.delete__button {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.delete__button:hover {
+    background: #fecaca;
+}
+
+.create__button {
+    display: block;
+    width: fit-content;
+    margin: 15px auto;
+    padding: 10px 18px;
+    background: #222222;
+    color: #ffffff;
+}
+
+.create__button:hover {
+    background: #444444;
+}
+
+
+
+
+
+
+
+/*ФИЛЬТРЫ*/
+
+
+/* Контейнер фильтров — по ширине совпадает с .table-wrapper */
+.filter {
+    max-width: 90%;
+    margin: 20px auto;
+    padding: 15px 20px;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font-family: sans-serif;
+}
+
+/* Выстраиваем все элементы в одну гибкую строку */
+.filter-form {
+    display: flex;
+    flex-wrap: wrap; /* На узких экранах элементы аккуратно перенесутся на новую строку */
+    gap: 10px;
+    align-items: center;
+}
+
+/* Селекты делят свободное место поровну */
+.filter-form__select {
+    flex: 1;
+    min-width: 200px;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #222222;
+    background: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+}
+
+.filter-form__select:focus {
+    outline: none;
+    border-color: #222222;
+}
+
+/* Кнопка "Найти" */
+.filter-form__btn {
+    padding: 9px 20px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #222222;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.filter-form__btn:hover {
+    background: #444444;
+}
+
+/* Ссылка "Сбросить фильтр" в виде второстепенной кнопки */
+.filter-form__reset {
+    padding: 9px 16px;
+    font-size: 14px;
+    text-decoration: none;
+    background: #eeeeee;
+    color: #222222;
+    border-radius: 4px;
+}
+
+.filter-form__reset:hover {
+    background: #dddddd;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

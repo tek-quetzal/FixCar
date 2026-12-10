@@ -11,6 +11,12 @@
 <body>
 <%@ include file="/WEB-INF/jsp/header.jsp" %>
 
+<c:url value="/cars" var="backMainUrl">
+    <c:if test="${not empty param.filterOwnerId}"><c:param name="filterOwnerId" value="${param.filterOwnerId}"/></c:if>
+</c:url>
+
+
+
 <c:set var="currentId" value="${not empty car.id ? car.id : param.id}" />
 
 <c:choose>
@@ -20,67 +26,67 @@
         <c:set var="buttonText" value="Изменить" />
     </c:when>
     <c:otherwise>
-        <c:set var="pageTitle" value="Создание машины" />
+        <c:set var="pageTitle" value="Добавление машины" />
         <c:set var="formAction" value="create" />
-        <c:set var="buttonText" value="Создать" />
+        <c:set var="buttonText" value="Добавить" />
     </c:otherwise>
 </c:choose>
 
 
-<%@ include file="/WEB-INF/jsp/validation-error.jsp"%>
 
+    <div class="page-center">
+        <%@ include file="/WEB-INF/jsp/validation-error.jsp"%>
+        <div class="form-card">
+            <h1 class="form-card__title">${pageTitle}</h1>
+            <form class="form-card__body" action="${contextPath}/cars" method="post">
 
-<h1>${pageTitle}</h1>
-<form action="${contextPath}/cars" method="post">
-    <c:set var="brand" value="${param.brand}"/>
-    <c:set var="model" value="${param.model}"/>
-    <c:set var="year" value="${param.year}"/>
-    <c:set var="licensePlate" value="${param.licensePlate}"/>
+                <c:if test="${not empty currentId}">
+                    <input type="hidden" name="id" value="${currentId}">
+                </c:if>
 
-    <c:if test="${not empty currentId}">
-        <input type="hidden" name="id" value="${currentId}">
-    </c:if>
+                <input type="hidden" name="action" value="${formAction}">
+                <input type="hidden" name="filterOwnerId" value="${param.filterOwnerId}">
 
-    <input type="hidden" name="action" value="${formAction}">
-    <input type="hidden" name="filterOwnerId" value="${param.filterOwnerId}">
+                <div class="form-group">
+                    <label for="brand">Брэнд</label>
+                    <input type="text" id="brand" name="brand" value="<c:out value="${empty param.brand ? car.brand : param.brand}"/>">
+                </div>
 
-    <label for="brand">Брэнд</label>
-    <input type="text" id="brand" name="brand" value="<c:out value="${empty brand ? car.brand : brand}"/>">
+                <div class="form-group">
+                    <label for="model">Модель</label>
+                    <input type="text" id="model" name="model" value = "<c:out value="${empty param.model ? car.model : param.model}"/>">
+                </div>
 
-    <label for="model">Модель</label>
-    <input type="text" id="model" name="model" value = "<c:out value="${empty model ? car.model : model}"/>">
+                <div class="form-group">
+                    <label for="year">Год выпуска</label>
+                    <input type="text" id="year" name="year" value="<c:out value="${empty param.year ? car.year : param.year}"/>">
+                </div>
+                <div class="form-group">
+                    <label for="licensePlate">Номерной знак</label>
+                    <input type="text" id="licensePlate" name="licensePlate" value = "<c:out value="${empty param.licensePlate ? car.licensePlate : param.licensePlate}"/>">
+                </div>
 
-    <label for="year">Год выпуска</label>
-    <input type="text" id="year" name="year" value="<c:out value="${empty year ? car.year : year}"/>">
+                <div class="form-group">
+                    <c:set var="currentOwnerId" value="${not empty param.ownerId ? param.ownerId : car.ownerId}"/>
+                    <label class="form-label" for="ownerId">Владелец</label>
+                        <select class="ownerId-select" name="ownerId" id="ownerId">
+                            <option value="">Выберите владельца</option>
+                            <c:forEach var="client" items="${clients}">
+                                <option value="${client.id}" ${client.id == currentOwnerId ? "selected" : ""}>
+                                    <c:out value="${client.name}"/>
+                                    (<c:out value="${client.phone}"/>)
+                                </option>
+                            </c:forEach>
+                        </select>
+                </div>
 
-    <label for="licensePlate">Номерной знак</label>
-    <input type="text" id="licensePlate" name="licensePlate" value = "<c:out value="${empty licensePlate ? car.licensePlate : licensePlate}"/>">
-
-    <c:set var="currentOwnerId" value="${not empty param.ownerId ? param.ownerId : car.ownerId}"/>
-    <select class="ownerId-select" name="ownerId">
-        <option value="">Выберите владельца</option>
-        <c:forEach var="client" items="${clients}">
-            <option value="${client.id}" ${client.id == currentOwnerId ? "selected" : ""}>
-                <c:out value="${client.name}"/>
-                (<c:out value="${client.phone}"/>)
-            </option>
-        </c:forEach>
-    </select>
-
-
-    <button type="submit">${buttonText}</button>
-
-
-    <c:choose>
-        <c:when test="${not empty param.filterOwnerId}">
-            <a href="${contextPath}/cars?filterOwnerId=${param.filterOwnerId}">Отмена</a>
-        </c:when>
-        <c:otherwise>
-            <a href="${contextPath}/cars">Отмена</a>
-        </c:otherwise>
-    </c:choose>
-
-</form>
+                <div class="form-actions">
+                    <button class="form-actions__submit" type="submit">${buttonText}</button>
+                    <a class="form-actions__decline" href="${backMainUrl}">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
 
 </body>
 

@@ -5,7 +5,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Таблица машин</title>
+    <title>Таблица автомобилей</title>
     <link rel="stylesheet" href="${contextPath}/css/style.css">
 </head>
 <body>
@@ -17,51 +17,58 @@
 <c:choose>
     <c:when test="${empty cars}">
         <p>Машин не найдено</p>
-        <a class="create__button" href="${contextPath}/cars?action=create">Добавить машину</a>
+        <a class="create__button" href="${contextPath}/cars?action=create&filterOwnerId=${param.filterOwnerId}">Добавить машину</a>
     </c:when>
 
-
     <c:otherwise>
-        <table class="tables">
-            <caption>Таблица машин</caption>
-            <tr>
-                <th>№</th>
-                <th>Бренд</th>
-                <th>Модель</th>
-                <th>Год выпуска</th>
-                <th>Номерной знак</th>
-                <th>ID владельца</th>
-                <th></th>
-                <th></th>
-            </tr>
-
-            <c:forEach var="car" items="${cars}" varStatus="status">
+    <div class="table-wrapper">
+        <table class="table">
+            <caption>Таблица автомобилей</caption>
+            <thead>
                 <tr>
-                    <td>${status.count}</td>
-                    <td><c:out value ="${car.brand}" /></td>
-                    <td><c:out value ="${car.model}" /></td>
-                    <td><c:out value ="${car.year}" /></td>
-                    <td><c:out value ="${car.licensePlate}" /></td>
-                    <td><c:out value ="${car.ownerId}" /></td>
-                    <td>
-                        <a class="change__button" href="${contextPath}/cars?id=${car.id}&action=change&filterOwnerId=${param.filterOwnerId}">Изменить</a>
-                    </td>
-                    <td>
-                        <form class="delete" action="${contextPath}/cars" method="post"
-                              onsubmit="return confirm('Точно удалить машину?');">
-                            <input type="hidden" name="id" value="${car.id}">
-                            <input type="hidden" name="action" value="delete">
-                            <input type="hidden" name="filterOwnerId" value="${param.filterOwnerId}">
-                            <button class="delete__button" type="submit">Удалить</button>
-                        </form>
-                    </td>
+                    <th>№</th>
+                    <th>Бренд</th>
+                    <th>Модель</th>
+                    <th>Год выпуска</th>
+                    <th>Номерной знак</th>
+                    <th>ID владельца</th>
+                    <th></th>
+                    <th></th>
                 </tr>
-            </c:forEach>
+            </thead>
+            <tbody>
+                <c:forEach var="car" items="${cars}" varStatus="status">
+                    <tr>
+                        <td>${status.count}</td>
+                        <td><c:out value ="${car.brand}" /></td>
+                        <td><c:out value ="${car.model}" /></td>
+                        <td><c:out value ="${car.year}" /></td>
+                        <td><c:out value ="${car.licensePlate}" /></td>
+                        <td><c:out value ="${car.ownerId}" /></td>
+                        <td>
+                            <a class="change__button" href="${contextPath}/cars?id=${car.id}&action=change&filterOwnerId=${param.filterOwnerId}">Изменить</a>
+                        </td>
+                        <td>
+                            <form class="delete" action="${contextPath}/cars" method="post"
+                                  onsubmit="return confirm('Точно удалить машину?');">
+                                <input type="hidden" name="id" value="${car.id}">
+                                <input type="hidden" name="action" value="delete">
+                                <input type="hidden" name="filterOwnerId" value="${param.filterOwnerId}">
+                                <button class="delete__button" type="submit">Удалить</button>
+                            </form>
+                        </td>
+                    </tr>
+                </c:forEach>
+            </tbody>
         </table>
+    </div>
         <a class="create__button" href="${contextPath}/cars?action=create&filterOwnerId=${param.filterOwnerId}">Добавить машину</a>
     </c:otherwise>
 </c:choose>
 
+
+
+<div class="filter">
     <form action="${contextPath}/cars" method="get" class="filter-form">
         <select name="filterOwnerId" class="filter-form__select">
             <option value="">Выберите владельца для фильтра</option>
@@ -77,6 +84,7 @@
             <a href="${contextPath}/cars" class="filter-form__reset">Сбросить фильтр</a>
         </c:if>
     </form>
+</div>
 </body>
 
 

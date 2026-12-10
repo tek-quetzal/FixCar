@@ -20,10 +20,11 @@
             <a class="create__button" href="${contextPath}/clients?action=create">Добавить клиента</a>
         </c:when>
 
-
-        <c:when test="${not empty clients}">
-            <table class="tables">
+        <c:otherwise>
+        <div class="table-wrapper">
+            <table class="table">
                 <caption>Таблица клиентов</caption>
+                <thead>
                     <tr>
                         <th>№</th>
                         <th>Имя</th>
@@ -31,34 +32,36 @@
                         <th></th>
                         <th></th>
                         <th></th>
-
                     </tr>
-                <c:forEach var="client" items="${clients}" varStatus="status">
-                    <tr>
-                        <td>${status.count}</td>
-                        <td><c:out value ="${client.name}" /></td>
-                        <td><c:out value ="${client.phone}" /></td>
-                        <td>
-                            <a href="${contextPath}/cars?ownerId=${client.id}" class=change__button" >Автомобили клиента</a>
-                        </td>
+                </thead>
+                <tbody>
+                    <c:forEach var="client" items="${clients}" varStatus="status">
+                        <tr>
+                            <td>${status.count}</td>
+                            <td><c:out value ="${client.name}" /></td>
+                            <td><c:out value ="${client.phone}" /></td>
+                            <td>
+                                <a class="linkToCar__button" href="${contextPath}/cars?filterOwnerId=${client.id}">Автомобили клиента</a>
+                            </td>
 
-                        <td>
-                            <a class="change__button" href="${contextPath}/clients?id=${client.id}&action=change">Изменить</a>
-                        </td>
-                        <td>
-                            <form class="delete" action="${contextPath}/clients" method="post"
-                                  onsubmit="return confirm('Точно удалить клиента?');">
-                                <input type="hidden" name="id" value="${client.id}">
-                                <input type="hidden" name="action" value="delete">
-                                <button class="delete__button" type="submit">Удалить</button>
-                            </form>
-                        </td>
-                    </tr>
-                </c:forEach>
+                            <td>
+                                <a class="change__button" href="${contextPath}/clients?id=${client.id}&action=change">Изменить</a>
+                            </td>
+                            <td>
+                                <form class="delete" action="${contextPath}/clients" method="post"
+                                      onsubmit="return confirm('Точно удалить клиента?');">
+                                    <input type="hidden" name="id" value="${client.id}">
+                                    <input type="hidden" name="action" value="delete">
+                                    <button class="delete__button" type="submit">Удалить</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </c:forEach>
+                </tbody>
             </table>
+        </div>
             <a class="create__button" href="${contextPath}/clients?action=create">Добавить клиента</a>
-        </c:when>
-
+        </c:otherwise>
     </c:choose>
 
 
