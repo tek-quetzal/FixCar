@@ -1,4 +1,8 @@
 package by.fixcar.db;
+import by.fixcar.exceptions.DataAccessException;
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.Connection;
@@ -11,28 +15,41 @@ public class ConnectionManager {
     private static final String URL_KEY = "db.url";
     private static final String LOGIN_KEY  = "db.login";
     private static final String PASSWORD_KEY = "db.password";
-    private static final Properties properties = new Properties();
+    private static  HikariDataSource DATA_SOURCE = null;
 
 
     static {
+        Properties properties = new Properties();
         try(InputStream inputStream = ConnectionManager.class.getClassLoader().getResourceAsStream(configFile)){
             properties.load(inputStream);
             Class.forName("org.postgresql.Driver");
+
+
+            HikariConfig config = new HikariConfig();
+            config.setJdbcUrl(properties.getProperty(URL_KEY));
+            config.setUsername(properties.getProperty(LOGIN_KEY));
+            config.setPassword(properties.getProperty(PASSWORD_KEY));
+            config.setMaximumPoolSize(10);
+            config.setConnectionTimeout(10000);
+            config.setPoolName("FixCarPool");
+            DATA_SOURCE = new HikariDataSource(config);
+
+
         }
         catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException("Ошибка инициализации драйвера или файла " + configFile, e);
+            throw new DataAccessException("Ошибка инициализации драйвера или файла " + configFile, e);
         }
     }
 
     public static Connection getConnection(){
         try{
-            return DriverManager.getConnection(
-                    properties.getProperty(URL_KEY),
-                    properties.getProperty(LOGIN_KEY),
-                    properties.getProperty(PASSWORD_KEY));
+            return DATA_SOURCE.getConnection();
         } catch (SQLException e) {
-            throw new RuntimeException("Ошибка получения доступа к базе данных!", e);
+            throw new DataAccessException("Ошибка получения доступа к базе данных!", e);
         }
+    }
+    public static void close() {
+        DATA_SOURCE.close();
     }
 
     private ConnectionManager(){}
