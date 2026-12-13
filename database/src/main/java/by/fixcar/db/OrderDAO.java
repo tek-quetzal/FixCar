@@ -33,6 +33,15 @@ public class OrderDAO implements DAO<Order>{
             cars c ON o.car_id = c.id JOIN mechanics m ON o.mechanic_id = m.id
             """;
 
+    private static  String FIND_FILTERED_SQL = """
+            SELECT o.id AS order_id, o.description, o.cost, o.status, o.car_id, o.mechanic_id,m.name AS mechanic_name, m.specialization,c.brand,
+            c.model,c.year,c.license_plate,c.owner_id
+            FROM orders o JOIN
+            cars c ON o.car_id = c.id JOIN mechanics m ON o.mechanic_id = m.id WHERE 1=1
+            """;
+
+
+
     private static final String FIND_BY_ID_SQL = FIND_ALL_SQL + " WHERE o.id=?";
 
 
@@ -103,6 +112,43 @@ public class OrderDAO implements DAO<Order>{
             throw new DataAccessException("Ошибка при обновлении заказов в OrderDAO",e);
         }
     }
+
+
+
+    public List<Order>findFiltered(Status status,Integer mechanicId, Integer carId){
+        StringBuilder sql = new StringBuilder(FIND_FILTERED_SQL);
+        if(status != null){
+            sql.append(" AND o.status=?");
+        }
+        if(carId != null){
+            sql.append(" AND o.car_id=?");
+        }
+        if(mechanicId != null){
+            sql.append(" AND o.mechanic_id=?");
+        }
+        List<Order> filteredOrders = new ArrayList<>();
+        try(Connection connection=ConnectionManager.getConnection();
+        PreparedStatement preparedStatement=connection.prepareStatement(sql.toString())){
+            int num=1;
+            if (status!=null) preparedStatement.setString(num++,status.name());
+            if (carId!=null) preparedStatement.setInt(num++,carId);
+            if (mechanicId!=null) preparedStatement.setInt(num++,mechanicId);
+
+            ResultSet resultSet = preparedStatement.executeQuery();
+            while(resultSet.next()){
+                filteredOrders.add(buildOrder(resultSet));
+            }
+            return filteredOrders;
+
+        } catch (SQLException e) {
+            throw new DataAccessException("Ошибка при поиске заказов по фильтрам в OrderDAO",e);
+        }
+    }
+
+
+
+
+
 
     @Override
     public Optional<Order> findById(int id) {
