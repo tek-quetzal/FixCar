@@ -49,7 +49,9 @@ public class ConnectionManager {
         }
     }
     public static void close() {
-        DATA_SOURCE.close();
+        if (DATA_SOURCE != null) {
+            DATA_SOURCE.close();
+        }
     }
 
     private ConnectionManager(){}
