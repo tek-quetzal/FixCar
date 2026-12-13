@@ -101,7 +101,7 @@
                         </c:forEach>
                     </select>
                 </div>
-
+                <c:if test="${formAction == 'change'}">
                 <div class="form-group">
                     <c:set var="currentStatus" value="${not empty param.status ? param.status : order.status.name()}"/>
                     <label class="form-label" for="status">Статус</label>
@@ -114,7 +114,7 @@
                         </c:forEach>
                     </select>
                 </div>
-
+                </c:if>
                 <div class="form-actions">
                     <button class="form-actions__submit" type="submit">${buttonText}</button>
                     <a class="form-actions__decline" href="${backMainUrl}">Отмена</a>

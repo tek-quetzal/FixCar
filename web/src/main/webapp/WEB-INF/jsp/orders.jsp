@@ -53,7 +53,7 @@
                         <td>
                             <c:out value ="${order.car.brand}" />
                             <c:out value ="${order.car.model}" />
-                            <c:out value ="${order.car.licensePlate}" />
+                            <c:out value ="(${order.car.licensePlate})" />
                         </td>
                         <td><c:out value ="${order.mechanic.name}" /></td>
                         <td>
