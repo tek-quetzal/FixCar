@@ -54,8 +54,8 @@ public class CarService {
 
 
     private void checkLicensePlateIsFree(String licensePlate, int id){
-        carDAO.findByLicensePlate(licensePlate).filter(car-> car.getId() != id).
-                ifPresent(c->{throw new DuplicateEntityException("Госномер " + licensePlate + " уже зарегистрирован");});
+        carDAO.findByLicensePlate(licensePlate.toUpperCase()).filter(car-> car.getId() != id).
+                ifPresent(c->{throw new DuplicateEntityException("Госномер " + licensePlate.toUpperCase() + " уже зарегистрирован");});
     }
 
 

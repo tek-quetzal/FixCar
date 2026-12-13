@@ -38,7 +38,7 @@ public class Car {
 
     public void setLicensePlate(String licensePlate){
         if(licensePlate==null || licensePlate.length()>20 || licensePlate.isBlank()) throw new ValidationException("Госномер не должен быть пустым и длиннее 20 символов");
-        this.licensePlate = licensePlate;
+        this.licensePlate = licensePlate.toUpperCase();
     }
     public void setId(int id){
         if(id<0) throw new ValidationException("Введен неправильный ID(должен быть больше нуля)");
