@@ -60,8 +60,10 @@ public class ClientServlet extends HttpServlet {
                 req.setAttribute("clients", clientService.getAll());
                 req.getRequestDispatcher("/WEB-INF/jsp/clients.jsp").forward(req,resp);
             }
-            req.setAttribute("error",e.getMessage());
-            req.getRequestDispatcher("/WEB-INF/jsp/client-form.jsp").forward(req,resp);
+            else {
+                req.setAttribute("error", e.getMessage());
+                req.getRequestDispatcher("/WEB-INF/jsp/client-form.jsp").forward(req, resp);
+            }
         }
 
     }
