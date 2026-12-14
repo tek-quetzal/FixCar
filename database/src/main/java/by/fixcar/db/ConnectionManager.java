@@ -36,6 +36,11 @@ public class ConnectionManager {
 
 
         }
+
+        catch (NullPointerException e){
+            throw new DataAccessException("Файл " + configFile + " не найден! Он должен находится в database/src/main/resources",e);
+        }
+
         catch (IOException | ClassNotFoundException e) {
             throw new DataAccessException("Ошибка инициализации драйвера или файла " + configFile, e);
         }
