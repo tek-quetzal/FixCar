@@ -33,7 +33,7 @@ public class OrderDAO implements DAO<Order>{
             cars c ON o.car_id = c.id JOIN mechanics m ON o.mechanic_id = m.id
             """;
 
-    private static  String FIND_FILTERED_SQL = """
+    private static final String FIND_FILTERED_SQL = """
             SELECT o.id AS order_id, o.description, o.cost, o.status, o.car_id, o.mechanic_id,m.name AS mechanic_name, m.specialization,c.brand,
             c.model,c.year,c.license_plate,c.owner_id
             FROM orders o JOIN
