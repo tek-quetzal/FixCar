@@ -1,21 +1,24 @@
 /*
-   FixCar — стили
-   Оглавление:
-   1. Базовые стили
+   FixCar - стили сайта
+
+   Разделы:
+   1. Общие стили
    2. Верхнее меню
-   3. Основной контейнер
-   4. Главная страница (плитки)
-   5. Таблицы (клиенты, механики, машины, заказы)
+   3. Главная страница
+   4. Формы
+   5. Таблицы и ячейки
    6. Кнопки
-   7. Формы
-   8. Сообщение об ошибке валидации
-   9. Страница ошибки (404)
-   10. Стили отдельных разделов
+   7. Фильтры
+   8. Сообщение об ошибке
+   9. Страница ошибки
 */
 
 
-/*1. Базовые стили*/
-*, *::before, *::after {
+/*1. ОБЩИЕ СТИЛИ*/
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
@@ -32,7 +35,8 @@ a {
 }
 
 
-/*2. Верхнее меню (header.jsp)*/
+/*2. ВЕРХНЕЕ МЕНЮ (header.jsp)*/
+
 .menu {
     background: #1f2933;
     padding: 14px 24px;
@@ -49,7 +53,8 @@ a {
 }
 
 
-/*3. Основной контейнер*/
+/* 3. ГЛАВНАЯ СТРАНИЦА (home.jsp)*/
+
 .container {
     max-width: 900px;
     margin: 30px auto;
@@ -58,8 +63,6 @@ a {
     border-radius: 8px;
 }
 
-
-/*4. Главная страница (home.jsp)*/
 .container__tiles {
     display: flex;
     gap: 16px;
@@ -82,106 +85,19 @@ a {
 }
 
 
-/*8. Ошибка валидации*/
-
-.error-switch{
-    display:none;
-}
-
-.validation-error {
-    display:flex;
-    flex-direction: column;
-    justify-content: center;
-    max-width: 500px;
-    margin: 20px 0;
-    padding: 12px 16px;
-    background-color: #fdecea;
-    border: 2px solid #d9534f;
-    border-radius: 6px;
-    color: #8f2d2d;
-}
-
-.error-banner__title {
-    margin: 0 0 6px;
-    font-size: 18px;
-}
-
-.error-banner__text {
-    margin: 0;
-}
-.error-banner__btn{
-
-}
+/*4. ФОРМЫ */
 
 
-.validation-error:has(:checked){
-    display:none;
-}
-
-
-/*9. Страница ошибки error-404.jsp*/
-.error-box {
-    max-width: 450px;
-    margin: 60px auto;
-    padding: 30px;
-    text-align: center;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background-color: #fff;
-}
-
-.error-box__code {
-    font-size: 60px;
-    color: #d9534f;
-    margin: 0 0 10px;
-}
-
-.error-box__title {
-    font-size: 22px;
-    margin: 0 0 10px;
-}
-
-.error-box__text {
-    color: #666;
-    margin: 0 0 25px;
-}
-
-.error-box__btn {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: #337ab7;
-    color: #fff;
-    border-radius: 5px;
-}
-
-.error-box__btn:hover {
-    background-color: #286090;
-}
-
-
-/* 10. Стили отдельных разделов*/
-
-
-
-
-
-
-
-
-
-
-
-/* Центрируем карточку на экране через flex */
 .page-center {
     display: flex;
     flex-direction: column;
-    justify-content: center; /* по горизонтали */
-    align-items: center;     /* по вертикали */
-    min-height: 80vh;        /* высота области, чтобы форма была по центру страницы */
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
     padding: 20px;
 }
 
-/* Сама карточка формы */
+
 .form-card {
     display: flex;
     flex-direction: column;
@@ -201,10 +117,11 @@ a {
     color: #222222;
 }
 
+
 .form-card__body {
     display: flex;
     flex-direction: column;
-    gap: 15px; /* ровные отступы между всеми полями */
+    gap: 15px;
 }
 
 .form-group {
@@ -218,25 +135,26 @@ a {
     color: #444444;
 }
 
-/* Все поля и селекты */
+
 .form-control,
 .carId-select,
 .mechanicId-select,
-.status-select {
+.status-select,
+.ownerId-select {
     width: 100%;
     padding: 9px 12px;
     font-size: 14px;
     font-family: inherit;
     border: 1px solid #cccccc;
     border-radius: 4px;
-    box-sizing: border-box;
     background: #ffffff;
 }
 
 .form-control:focus,
 .carId-select:focus,
 .mechanicId-select:focus,
-.status-select:focus {
+.status-select:focus,
+.ownerId-select:focus {
     outline: none;
     border-color: #222222;
 }
@@ -251,7 +169,7 @@ a {
     color: #777777;
 }
 
-/* Кнопки внизу */
+
 .form-actions {
     display: flex;
     gap: 10px;
@@ -291,18 +209,11 @@ a {
 }
 
 
+/* 5. ТАБЛИЦЫ*/
 
 
-
-
-
-
-
-
-
-/* Контейнер со скроллом по оси Y */
 .table-wrapper {
-    max-height: 500px; /* высота, после которой появится ползунок */
+    max-height: 500px;
     overflow-y: auto;
     margin: 20px auto;
     max-width: 90%;
@@ -327,7 +238,7 @@ a {
     color: #222222;
 }
 
-/* Фиксированная шапка таблицы при прокрутке */
+
 .table th {
     position: sticky;
     top: 0;
@@ -339,28 +250,33 @@ a {
     font-weight: 600;
 }
 
+
 .table td {
     padding: 12px 15px;
     border-bottom: 1px solid #eeeeee;
     border-right: 1px solid #eeeeee;
     color: #222222;
-    vertical-align: top; /* текст прижат к верху, если описание высокое */
+    vertical-align: top;
 }
 
-.th:last-child, td:last-child{
+.table th:last-child,
+.table td:last-child {
     border-right: none;
 }
 
-/* Ячейка с описанием (2-й столбец): расширяется по высоте и сохраняет переносы из textarea */
+
 .order-description--td {
     min-width: 200px;
     max-width: 350px;
-    white-space: pre-wrap;   /* сохраняет переносы строк (Enter) из textarea */
-    overflow-wrap: break-word; /* переносит слишком длинные слова без пробелов */
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
     line-height: 1.4;
 }
 
-/* Кнопки в таблице в едином стиле с формой */
+
+/*6. КНОПКИ*/
+
+
 .change__button,
 .delete__button,
 .create__button {
@@ -392,6 +308,7 @@ a {
     background: #fecaca;
 }
 
+
 .create__button {
     display: block;
     width: fit-content;
@@ -406,15 +323,8 @@ a {
 }
 
 
+/* 7. ФИЛЬТРЫ (cars.jsp, orders.jsp) */
 
-
-
-
-
-/*ФИЛЬТРЫ*/
-
-
-/* Контейнер фильтров — по ширине совпадает с .table-wrapper */
 .filter {
     max-width: 90%;
     margin: 20px auto;
@@ -425,15 +335,13 @@ a {
     font-family: sans-serif;
 }
 
-/* Выстраиваем все элементы в одну гибкую строку */
 .filter-form {
     display: flex;
-    flex-wrap: wrap; /* На узких экранах элементы аккуратно перенесутся на новую строку */
+    flex-wrap: wrap;
     gap: 10px;
     align-items: center;
 }
 
-/* Селекты делят свободное место поровну */
 .filter-form__select {
     flex: 1;
     min-width: 200px;
@@ -451,7 +359,6 @@ a {
     border-color: #222222;
 }
 
-/* Кнопка "Найти" */
 .filter-form__btn {
     padding: 9px 20px;
     font-size: 14px;
@@ -467,7 +374,6 @@ a {
     background: #444444;
 }
 
-/* Ссылка "Сбросить фильтр" в виде второстепенной кнопки */
 .filter-form__reset {
     padding: 9px 16px;
     font-size: 14px;
@@ -482,18 +388,91 @@ a {
 }
 
 
+/* 8. СООБЩЕНИЕ ОБ ОШИБКЕ (validation-error.jsp)*/
+
+.validation-error-switch {
+    display: none;
+}
+
+.validation-error {
+    display: flex;
+    position:relative;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 500px;
+    margin: 20px 0;
+    padding: 12px 16px;
+    background-color: #fdecea;
+    border: 2px solid #d9534f;
+    border-radius: 6px;
+    color: #8f2d2d;
+}
+
+.validation-error__title {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+
+.validation-error__close {
+    display: inline-block;
+    position:absolute;
+    right:1px;
+    top:-4px;
+    font-size: 24px;
+    font-weight: 500;
+    color: #8f2d2d;
+    cursor: pointer;
+}
 
 
+.validation-error__text {
+    margin: 0;
+    text-wrap: auto;
+}
 
 
+.validation-error:has(:checked) {
+    display: none;
+}
 
 
+/* 9. СТРАНИЦА ОШИБКИ (error-404.jsp)*/
 
+.error-box {
+    max-width: 450px;
+    margin: 60px auto;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+}
 
+.error-box__code {
+    font-size: 60px;
+    color: #d9534f;
+    margin: 0 0 10px;
+}
 
+.error-box__title {
+    font-size: 22px;
+    margin: 0 0 10px;
+}
 
+.error-box__text {
+    color: #666;
+    margin: 0 0 25px;
+}
 
+.error-box__btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #337ab7;
+    color: #fff;
+    border-radius: 5px;
+}
 
-
-
-
+.error-box__btn:hover {
+    background-color: #286090;
+}
