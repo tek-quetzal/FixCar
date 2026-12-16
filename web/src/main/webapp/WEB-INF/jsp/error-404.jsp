@@ -39,7 +39,7 @@
                 <a class="error-box__btn" href="${contextPath}/${lastSegment}">Вернуться назад</a>
             </c:when>
             <c:otherwise>
-                <a class="error-box__btn" href="${contextPath}/home">Вернуться на главную</a>
+                <a class="error-box__btn" href="${contextPath}/">Вернуться на главную</a>
             </c:otherwise>
         </c:choose>
     </div>
