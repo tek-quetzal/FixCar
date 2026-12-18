@@ -31,7 +31,7 @@
                     <th>Модель</th>
                     <th>Год выпуска</th>
                     <th>Номерной знак</th>
-                    <th>ID владельца</th>
+                    <th>Владелец автомобиля</th>
                     <th></th>
                     <th></th>
                 </tr>
@@ -44,7 +44,14 @@
                         <td><c:out value ="${car.model}" /></td>
                         <td><c:out value ="${car.year}" /></td>
                         <td><c:out value ="${car.licensePlate}" /></td>
-                        <td><c:out value ="${car.ownerId}" /></td>
+                            <c:forEach var="client" items="${clients}">
+                                <c:if test="${client.id == car.ownerId}">
+                                    <td>
+                                    <c:out value="${client.name}"/>
+                                    (<c:out value="${client.phone}"/>)
+                                    </td>
+                                </c:if>
+                            </c:forEach>
                         <td>
                             <a class="change__button" href="${contextPath}/cars?id=${car.id}&action=change&filterOwnerId=${param.filterOwnerId}">Изменить</a>
                         </td>
